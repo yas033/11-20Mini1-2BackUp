@@ -62,9 +62,11 @@ export class WordsDropGameView {
     window.addEventListener("resize", this.fitStage);
     window.addEventListener("orientationchange", this.fitStage);
   }
-
   
-
+  forceRedraw() {
+    this.overlayGroup.moveToTop();
+    this.stage.batchDraw();
+  }
 
   updateHUD(score: number, hearts: number, timeLeft: number) {
     this.scoreText.text(`Score: ${score}`);
@@ -131,7 +133,7 @@ export class WordsDropGameView {
         scaleX: 1,
         scaleY: 1,
         opacity: 0.15,
-        duration: 0.9,
+        duration: 9,
         easing: Konva.Easings.EaseOut
       });
 

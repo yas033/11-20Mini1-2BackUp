@@ -149,27 +149,26 @@ export class WordBubbleGameView {
     }
 
     private fitStage = () => {
-        const scale = 0.8;
-        const w = window.innerWidth * scale;
-        const h = window.innerHeight * scale;
+        const parent = (this.stage.container() as HTMLDivElement).parentElement;
+        if (!parent) return;
+
+        const rect = parent.getBoundingClientRect();
 
         const designW = GRID_COLS * CELL + 2 * MARGIN;
         const designH = GRID_ROWS * CELL + HUD_H + 2 * MARGIN;
 
-        const s = Math.min(w / designW, h / designH);
+        const s = Math.min(rect.width / designW, rect.height / designH);
+
         this.stage.scale({ x: s, y: s });
         this.stage.size({ width: designW * s, height: designH * s });
 
         const el = this.stage.container() as HTMLDivElement;
-        el.style.position = "absolute";
-        el.style.left = "50%";
-        el.style.top = "40%";
-        el.style.transform = "translate(-50%,-50%)";
-        el.style.background = "#0b1220";
-        el.style.borderRadius = "12px";
-        el.style.boxShadow = "0 0 20px rgba(0,0,0,.35)";
-
-        document.body.style.margin = "0";
-        document.body.style.overflow = "hidden";
+        el.style.position = "relative";
+        el.style.left = "0";
+        el.style.top = "0";
+        el.style.transform = "none";
+        el.style.background = "transparent";
+        el.style.borderRadius = "0";
+        el.style.boxShadow = "none";
     };
 }

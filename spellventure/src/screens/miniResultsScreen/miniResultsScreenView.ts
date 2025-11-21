@@ -1,4 +1,5 @@
 export class miniResultsScreenView {
+  private static stylesInjected = false;
   constructor(
     container: string | HTMLElement,
     score: number,

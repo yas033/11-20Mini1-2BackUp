@@ -34,23 +34,13 @@ export class GameSelectView {
     }
 
     // ----- UI Styles -----
-      private applyStyles() {
+    private applyStyles() {
         
-        if (GameSelectView.stylesInjected) return;   // ⭐ 只插入一次
+        if (GameSelectView.stylesInjected) return;   // 
         GameSelectView.stylesInjected = true;
 
         const style = document.createElement("style");
         style.innerHTML = `
-        /* Background gradient unicorn style */
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #ffd6ff, #c8b5ff, #a0e9ff, #d0ffd6);
-            background-size: 400% 400%;
-            animation: gradientFlow 10s ease infinite;
-        }
 
         @keyframes gradientFlow {
             0% { background-position: 0% 50%; }
@@ -58,16 +48,18 @@ export class GameSelectView {
             100% { background-position: 0% 50%; }
         }
 
-            .mini-select-wrapper {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: flex-start;
-                height: 100vh;
-                padding-top: 15vh;
-                text-align: center;
-            }
+        .mini-select-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
 
+            width: 100vw;
+            height: 100vh;  full screen
+
+            text-align: center;
+            background: linear-gradient(135deg, #ffd6ff, #c8b5ff, #a0e9ff, #d0ffd6);
+        }
             .mini-select-title {
                 font-size: 3rem;
                 font-weight: 700;
@@ -179,9 +171,8 @@ export class GameSelectView {
             transform: translateY(-2px);
             }
 
+        
         `;
         document.head.appendChild(style);
     }
-
-    
 }
